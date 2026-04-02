@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本市場参入支援プロジェクト 提案書 | FASCINE × Reiwa Factory</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+    :root {
+      --cream: #FDFAF5;
+      --white: #FFFFFF;
+      --coral: #F4845F;
+      --coral-light: #FDE8E0;
+      --coral-dark: #D96040;
+      --mint: #5BBFB5;
+      --mint-light: #E0F5F3;
+      --mint-dark: #3A9E94;
+      --gold: #C9A84C;
+      --gold-light: #FBF3E0;
+      --yellow: #F5C842;
+      --yellow-light: #FEF9E5;
+      --charcoal: #2C2C2C;
+      --gray-dark: #555555;
+      --gray-mid: #888888;
+      --gray-light: #F0EDEA;
+      --border: #E8E2DA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.8;
+    }
+
+    /* ===== STICKY NAV ===== */
+    .sticky-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(253,250,245,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 0 40px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--coral);
+      letter-spacing: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+    }
+    .nav-links a {
+      font-size: 11px;
+      color: var(--gray-dark);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .nav-links a:hover {
+      background: var(--coral-light);
+      color: var(--coral-dark);
+    }
+
+    /* ===== COVER ===== */
+    .cover {
+      background: linear-gradient(135deg, #2C2C2C 0%, #3a3a3a 40%, #1a1a2e 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 40px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(244,132,95,0.15) 0%, transparent 65%);
+      border-radius: 50%;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(91,191,181,0.12) 0%, transparent 65%);
+      border-radius: 50%;
+    }
+    .cover-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--coral);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 64px;
+      color: white;
+      letter-spacing: 4px;
+      margin-bottom: 6px;
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-brand span { color: var(--coral); }
+    .cover-x {
+      font-size: 20px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 8px;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-rf {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 6px;
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--coral), var(--mint));
+      margin: 0 auto 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: white;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      max-width: 700px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-title em {
+      font-style: normal;
+      color: var(--yellow);
+    }
+    .cover-subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      max-width: 560px;
+      line-height: 2;
+      margin-bottom: 56px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-meta-item .label {
+      font-size: 10px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .cover-meta-item .value {
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: var(--coral);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 8px 24px;
+      border-radius: 24px;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== TOC ===== */
+    .toc {
+      background: white;
+      padding: 60px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .toc-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--coral);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .toc-item:hover {
+      background: var(--coral-light);
+      border-color: var(--coral);
+      transform: translateX(4px);
+    }
+    .toc-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--coral);
+      min-width: 36px;
+      font-family: 'Playfair Display', serif;
+    }
+    .toc-num.mint { color: var(--mint); }
+    .toc-num.gold { color: var(--gold); }
+    .toc-text {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .toc-text .sub {
+      font-size: 11px;
+      color: var(--gray-mid);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    /* ===== SECTION WRAPPER ===== */
+    .section-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    .section-bg-white { background: white; }
+    .section-bg-cream { background: var(--cream); }
+    .section-bg-coral { background: var(--coral-light); }
+    .section-bg-mint { background: var(--mint-light); }
+    .section-bg-gold { background: var(--gold-light); }
+    .section-bg-dark { background: #1e1e1e; color: white; }
+
+    /* ===== CHAPTER HEADER ===== */
+    .chapter-header { margin-bottom: 48px; }
+    .chapter-num {
+      font-size: 11px;
+      letter-spacing: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .chapter-num.coral { color: var(--coral); }
+    .chapter-num.mint { color: var(--mint); }
+    .chapter-num.gold { color: var(--gold); }
+    .chapter-title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .chapter-lead {
+      font-size: 15px;
+      color: var(--gray-dark);
+      line-height: 1.9;
+      max-width: 720px;
+      border-left: 3px solid var(--coral);
+      padding-left: 20px;
+    }
+    .chapter-lead.mint-border { border-color: var(--mint); }
+    .chapter-lead.gold-border { border-color: var(--gold); }
+
+    /* ===== CARD GRID ===== */
+    .card-grid { display: grid; gap: 20px; }
+    .card-grid-2 { grid-template-columns: 1fr 1fr; }
+    .card-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+    .card.coral-accent { border-top: 4px solid var(--coral); }
+    .card.mint-accent { border-top: 4px solid var(--mint); }
+    .card.gold-accent { border-top: 4px solid var(--gold); }
+    .card-icon { font-size: 28px; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .card-body { font-size: 13px; color: var(--gray-dark); line-height: 1.8; }
+
+    /* ===== INSIGHT BOX ===== */
+    .insight-box {
+      background: var(--charcoal);
+      color: white;
+      border-radius: 20px;
+      padding: 36px 40px;
+      margin: 40px 0;
+      position: relative;
+      overflow: hidden;
+      border-left: 6px solid var(--coral);
+      box-shadow: 0 8px 32px rgba(244,132,95,0.18);
+    }
+    .insight-box::before {
+      content: '🎯';
+      position: absolute;
+      top: -10px; right: 20px;
+      font-size: 100px;
+      opacity: 0.07;
+    }
+    .insight-box .label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--coral);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .insight-box .label::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 3px;
+      background: var(--coral);
+      border-radius: 2px;
+    }
+    .insight-box .key-statement {
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .insight-box .text {
+      font-size: 15px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.88);
+    }
+    .insight-box .text strong { color: var(--yellow); font-weight: 700; }
+    .insight-box.mint-theme {
+      border-left-color: var(--mint);
+      box-shadow: 0 8px 32px rgba(91,191,181,0.18);
+    }
+    .insight-box.mint-theme::before { content: '🌿'; }
+    .insight-box.mint-theme .label { color: var(--mint); }
+    .insight-box.mint-theme .label::before { background: var(--mint); }
+    .insight-box.gold-theme {
+      border-left-color: var(--gold);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.18);
+    }
+    .insight-box.gold-theme::before { content: '⭐'; }
+    .insight-box.gold-theme .label { color: var(--gold); }
+    .insight-box.gold-theme .label::before { background: var(--gold); }
+    .insight-box.gold-theme .text strong { color: var(--yellow); }
+
+    /* ===== HIGHLIGHT ===== */
+    .hl { background: linear-gradient(transparent 60%, rgba(245,200,66,0.55) 60%); font-weight: 700; }
+    .hl-coral { background: linear-gradient(transparent 60%, rgba(244,132,95,0.4) 60%); font-weight: 700; }
+    .hl-mint { background: linear-gradient(transparent 60%, rgba(91,191,181,0.4) 60%); font-weight: 700; }
+
+    /* ===== TABLE ===== */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .styled-table th {
+      background: var(--charcoal);
+      color: white;
+      padding: 14px 18px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .styled-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.7;
+      vertical-align: top;
+    }
+    .styled-table tr:last-child td { border-bottom: none; }
+    .styled-table tr:nth-child(even) td { background: var(--cream); }
+    .styled-table .highlight { font-weight: 700; color: var(--coral-dark); }
+    .styled-table .total-row td {
+      background: var(--charcoal) !important;
+      color: white;
+      font-weight: 700;
+    }
+
+    /* ===== PHASE BADGE ===== */
+    .phase-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .phase-badge.coral { background: var(--coral); color: white; }
+    .phase-badge.mint { background: var(--mint); color: white; }
+    .phase-badge.gold { background: var(--gold); color: white; }
+    .phase-badge.charcoal { background: var(--charcoal); color: white; }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      margin: 32px 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--coral), var(--mint));
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -26px; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--coral);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--coral);
+    }
+    .timeline-item.mint::before { background: var(--mint); box-shadow: 0 0 0 2px var(--mint); }
+    .timeline-item.gold::before { background: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+    .timeline-week {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--coral);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .timeline-week.mint { color: var(--mint); }
+    .timeline-week.gold { color: var(--gold); }
+    .timeline-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .timeline-body {
+      font-size: 13px;
+      color: var(--gray-dark);
+      line-height: 1.8;
+    }
+
+    /* ===== CYCLE CARD ===== */
+    .cycle-block {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .cycle-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+    }
+    .cycle-header.coral-bg { background: var(--coral); color: white; }
+    .cycle-header.mint-bg { background: var(--mint); color: white; }
+    .cycle-header.gold-bg { background: var(--gold); color: white; }
+    .cycle-header.charcoal-bg { background: var(--charcoal); color: white; }
+    .cycle-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      min-width: 48px;
+      text-align: center;
+    }
+    .cycle-meta { flex: 1; }
+    .cycle-week { font-size: 11px; opacity: 0.8; letter-spacing: 2px; font-weight: 500; }
+    .cycle-title { font-size: 16px; font-weight: 700; }
+    .cycle-body {
+      padding: 20px 24px;
+      font-size: 13px;
+      color: var(--gray-dark);
+      line-height: 1.8;
+    }
+    .cycle-tag {
+      display: inline-block;
+      background: var(--coral-light);
+      color: var(--coral-dark);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .cycle-tag.mint { background: var(--mint-light); color: var(--mint-dark); }
+    .cycle-tag.gold { background: var(--gold-light); color: #8a6a00; }
+
+    /* ===== TEAM CARD ===== */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin: 32px 0;
+    }
+    .team-card {
+      background: white;
+      border-radius: 20px;
+      padding: 32px 24px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .team-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .team-avatar.coral { background: var(--coral-light); }
+    .team-avatar.mint { background: var(--mint-light); }
+    .team-avatar.gold { background: var(--gold-light); }
+    .team-role {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--coral);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .team-role.mint { color: var(--mint-dark); }
+    .team-role.gold { color: #8a6a00; }
+    .team-name {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      font-family: 'Playfair Display', serif;
+    }
+    .team-mission {
+      font-size: 12px;
+      color: var(--gray-dark);
+      line-height: 1.8;
+    }
+
+    /* ===== PRICE BOX ===== */
+    .price-box {
+      background: var(--charcoal);
+      color: white;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      margin: 32px 0;
+    }
+    .price-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .price-amount {
+      font-size: 52px;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+      margin-bottom: 8px;
+      font-family: 'Playfair Display', serif;
+    }
+    .price-amount span {
+      font-size: 20px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.6);
+    }
+    .price-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 32px;
+    }
+    .price-includes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      text-align: left;
+    }
+    .price-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.6;
+    }
+    .price-item-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ===== ROADMAP ===== */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin: 32px 0;
+    }
+    .roadmap-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .roadmap-header {
+      padding: 20px 24px;
+      color: white;
+    }
+    .roadmap-header.coral-bg { background: var(--coral); }
+    .roadmap-header.mint-bg { background: var(--mint); }
+    .roadmap-header.gold-bg { background: var(--gold); }
+    .roadmap-period { font-size: 11px; opacity: 0.8; letter-spacing: 2px; margin-bottom: 4px; }
+    .roadmap-phase-name { font-size: 18px; font-weight: 700; }
+    .roadmap-body {
+      padding: 20px 24px;
+      font-size: 13px;
+      color: var(--gray-dark);
+      line-height: 1.8;
+    }
+
+    /* ===== CLOSING ===== */
+    .closing {
+      background: linear-gradient(135deg, #2C2C2C 0%, #1a1a2e 100%);
+      padding: 100px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .closing::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(244,132,95,0.1) 0%, transparent 65%);
+      border-radius: 50%;
+    }
+    .closing-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--coral);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .closing-title {
+      font-size: 36px;
+      font-weight: 900;
+      color: white;
+      line-height: 1.5;
+      max-width: 700px;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .closing-title em { font-style: normal; color: var(--yellow); }
+    .closing-body {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      line-height: 2;
+      position: relative;
+      z-index: 1;
+    }
+    .closing-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--coral), var(--mint));
+      margin: 0 auto 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .closing-sig {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== DIVIDER ===== */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ===== STEP OVERVIEW ===== */
+    .step-overview {
+      display: grid;
+      grid-template-columns: auto 1fr auto 1fr auto;
+      align-items: center;
+      gap: 0;
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 28px 32px;
+      margin: 32px 0;
+    }
+    .step-node {
+      text-align: center;
+      padding: 0 16px;
+    }
+    .step-node-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 8px;
+    }
+    .step-node-circle.coral { background: var(--coral); }
+    .step-node-circle.mint { background: var(--mint); }
+    .step-node-circle.gold { background: var(--gold); }
+    .step-node-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray-mid);
+      letter-spacing: 1px;
+    }
+    .step-node-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .step-arrow {
+      font-size: 20px;
+      color: var(--border);
+      text-align: center;
+    }
+
+    /* ===== SUMMARY TABLE ===== */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .summary-table th {
+      background: var(--charcoal);
+      color: white;
+      padding: 16px 20px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .summary-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.7;
+      vertical-align: middle;
+    }
+    .summary-table tr:last-child td { border-bottom: none; }
+    .summary-table .phase-col {
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .summary-table .total-row td {
+      background: var(--charcoal) !important;
+      color: white;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* ===== DELIVERABLE LIST ===== */
+    .deliverable-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .deliverable-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: white;
+      border-radius: 12px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+    }
+    .deliverable-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--coral);
+      line-height: 1;
+      min-width: 32px;
+    }
+    .deliverable-text {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .deliverable-text .sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--gray-mid);
+      margin-top: 4px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .sticky-nav { padding: 0 16px; }
+      .nav-links { display: none; }
+      .cover { padding: 80px 24px 48px; }
+      .cover-brand { font-size: 40px; }
+      .cover-title { font-size: 22px; }
+      .section-wrapper { padding: 60px 24px; }
+      .card-grid-2, .card-grid-3 { grid-template-columns: 1fr; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .deliverable-list { grid-template-columns: 1fr; }
+      .price-includes { grid-template-columns: 1fr; }
+      .step-overview { grid-template-columns: 1fr; gap: 12px; }
+      .step-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-brand">FASCINE × RF</div>
+  <div class="nav-links">
+    <a href="#sec1">背景と目的</a>
+    <a href="#sec2">RFの強み</a>
+    <a href="#sec3">フェーズ概要</a>
+    <a href="#sec4">3ヶ月スケジュール</a>
+    <a href="#sec5">中長期ロードマップ</a>
+    <a href="#sec6">体制と費用</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-badge">PROPOSAL 2026.04</div>
+  <div class="cover-eyebrow">Japan Market Entry Support</div>
+  <div class="cover-brand"><span>FASCINE</span></div>
+  <div class="cover-x">×</div>
+  <div class="cover-rf">Reiwa Factory</div>
+  <div class="cover-divider"></div>
+  <div class="cover-title">
+    台湾での成功資産を最大化し、<br>
+    日本市場で<em>正しい顧客</em>に届ける<br>
+    3ヶ月プログラム
+  </div>
+  <div class="cover-subtitle">
+    日本市場参入支援プロジェクト 提案書<br>
+    市場適合性の検証・ポジション設計・日本市場の理解
+  </div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="label">提出先</div>
+      <div class="value">FACINE 経営陣・プロジェクト担当者様</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">提出元</div>
+      <div class="value">Reiwa Factory（RF）</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="label">提出日</div>
+      <div class="value">2026年4月</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOC -->
+<div class="section-bg-white">
+  <div class="toc">
+    <div class="toc-label">Contents — 目次</div>
+    <div class="toc-grid">
+      <a href="#sec1" class="toc-item">
+        <div class="toc-num">01</div>
+        <div class="toc-text">プロジェクトの背景と目的
+          <div class="sub">なぜ「事前のポジション設計」が必要なのか</div>
+        </div>
+      </a>
+      <a href="#sec2" class="toc-item">
+        <div class="toc-num">02</div>
+        <div class="toc-text">Reiwa Factoryの提供価値と強み
+          <div class="sub">戦略設計から実務統括まで一気通貫</div>
+        </div>
+      </a>
+      <a href="#sec3" class="toc-item">
+        <div class="toc-num mint">03</div>
+        <div class="toc-text">提案アプローチ：フェーズ概要
+          <div class="sub">Phase 1（3ヶ月）と Phase 2（実行）の全体像</div>
+        </div>
+      </a>
+      <a href="#sec4" class="toc-item">
+        <div class="toc-num mint">04</div>
+        <div class="toc-text">Phase 1：3ヶ月詳細スケジュール
+          <div class="sub">Day 0 → Week 1〜7 → Week 8（12週）</div>
+        </div>
+      </a>
+      <a href="#sec5" class="toc-item">
+        <div class="toc-num gold">05</div>
+        <div class="toc-text">Phase 2：中長期ロードマップ
+          <div class="sub">4ヶ月目以降の実行フェーズ（参考）</div>
+        </div>
+      </a>
+      <a href="#sec6" class="toc-item">
+        <div class="toc-num gold">06</div>
+        <div class="toc-text">プロジェクト体制と費用
+          <div class="sub">チーム構成・3ヶ月パッケージ・特記事項</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 1 ===== -->
+<div class="section-bg-cream" id="sec1">
+  <div class="section-wrapper">
+    <div class="chapter-header">
+      <div class="chapter-num coral">Section 01</div>
+      <div class="chapter-title">プロジェクトの背景と目的</div>
+      <div class="chapter-lead">
+        台湾での成功体験を活かしながら、日本市場で<span class="hl">最短ルートで正しい顧客に届ける</span>ための戦略的な土台を、最初の3ヶ月で構築します。
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-2">
+      <div class="card coral-accent">
+        <div class="card-icon">🏆</div>
+        <div class="card-title">台湾での成功体験は、日本でも必ず武器になる</div>
+        <div class="card-body">
+          FACINE様が台湾市場において、KOL（インフルエンサー）を起点としたマーケティングで素晴らしい成功を収められていることは、ブランドの強力な資産です。その優れた商品力と、SNSを通じて熱狂を生み出す手法は、日本市場においても必ず大きな武器となります。
+        </div>
+      </div>
+      <div class="card coral-accent">
+        <div class="card-icon">🎯</div>
+        <div class="card-title">日本では「ポジション」が投資対効果を決める</div>
+        <div class="card-body">
+          日本のスキンケア市場は世界でも類を見ないほど成熟しており、無数の国内外ブランドがひしめき合っています。消費者に「既存の愛用品から乗り換える明確な理由（＝ポジション）」が伝わらなければ、どれほど素晴らしいKOL施策も<span class="hl-coral">一時的な話題化で終わってしまい、LTVにつながりません。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <div class="label">本プロジェクトの核心</div>
+      <div class="key-statement">「日本市場のどこにFACINEの強みが最も刺さる空白地帯があるのか」を事前に見極めることが、KOL投資のROIを最大化する最も確実なアプローチ</div>
+      <div class="text">
+        台湾での成功手法（How）をそのまま持ち込むのではなく、<strong>「どこなら勝てるか（ホワイトスペース）」を先に特定すること</strong>。これがプロジェクト全体の出発点です。ポジションが決まってから初めて、KOLの選定・チャネルの選択・訴求軸の設計が意味を持ちます。
+      </div>
+    </div>
+
+    <div class="chapter-header" style="margin-top: 56px; margin-bottom: 24px;">
+      <div class="chapter-num coral" style="font-size: 10px;">最終ゴール</div>
+      <div class="chapter-title" style="font-size: 22px;">本プロジェクトが目指すもの</div>
+    </div>
+
+    <div class="card-grid card-grid-3">
+      <div class="card mint-accent">
+        <div class="card-icon">👥</div>
+        <div class="card-title">正しい顧客層の特定</div>
+        <div class="card-body">FACINEの価値を最も高く評価してくれる顧客層を、デモグラフィックではなく<strong>心理・行動</strong>で定義する。</div>
+      </div>
+      <div class="card mint-accent">
+        <div class="card-icon">🗺️</div>
+        <div class="card-title">最適・最短ルートの設計</div>
+        <div class="card-body">どのチャネルで、どんな訴求をすれば、最も少ない投資で最大の共感を生み出せるかの<strong>仮説戦略</strong>を策定する。</div>
+      </div>
+      <div class="card mint-accent">
+        <div class="card-icon">🤝</div>
+        <div class="card-title">熱狂的ファンとパートナーの獲得</div>
+        <div class="card-body">コア顧客（熱狂的ファン）と強力な販売パートナー（代理店・KOL）を、正しい順序で獲得するための<strong>ロードマップ</strong>を作る。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 2 ===== -->
+<div class="section-bg-white" id="sec2">
+  <div class="section-wrapper">
+    <div class="chapter-header">
+      <div class="chapter-num coral">Section 02</div>
+      <div class="chapter-title">Reiwa Factory が提供する価値と強み</div>
+      <div class="chapter-lead">
+        単なるコンサルティングで終わらない。<span class="hl">戦略設計から実務の統括・橋渡しまでを一気通貫で担う</span>、FACINEの「日本支社」のような存在として伴走します。
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-3" style="margin-bottom: 40px;">
+      <div class="card coral-accent">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">市場分析・戦略設計</div>
+        <div class="card-body">日本の競合環境を徹底的に分析し、FACINEが入り込める「小さな隙間（ホワイトスペース）」を見つけ出す。ポジショニング設計から訴求軸の定義まで一貫して担当。</div>
+      </div>
+      <div class="card coral-accent">
+        <div class="card-icon">🌉</div>
+        <div class="card-title">ステークホルダー開拓・統括</div>
+        <div class="card-body">実行フェーズでは、戦略に最も適したKOLエージェンシー・PR会社・販売代理店を選定・開拓し、すべての外注先をブランドマネージャーとして統括。</div>
+      </div>
+      <div class="card coral-accent">
+        <div class="card-icon">🗣️</div>
+        <div class="card-title">日台ブリッジ・コミュニケーション</div>
+        <div class="card-body">台湾（FACINE）側と日本チームの間に立ち、言語だけでなく文化・ビジネス慣習のニュアンスのズレを防ぐコミュニケーション設計を担う。</div>
+      </div>
+    </div>
+
+    <div class="insight-box mint-theme">
+      <div class="label">RFのポジション</div>
+      <div class="key-statement">「日本市場で何をすべきか迷ったら、まずRFに任せれば正しい方向にガイドしてくれる」——そのような安心感を持って日本進出を目指せるパートナー</div>
+      <div class="text">
+        RFは自社で販売代理や広告運用を直接行うのではなく、<strong>「FACINE様の日本支社（ブランドマネージャー）」のような立ち位置</strong>でプロジェクトを統括します。代理店販売も自らで実務を行うわけではなく、それぞれ最適な外注先を選定し、すべてを橋渡しします。FACINEが日本マーケットでやるべきことのガイドは、RFをパートナーとして認識いただければ大丈夫です。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 3 ===== -->
+<div class="section-bg-coral" id="sec3">
+  <div class="section-wrapper">
+    <div class="chapter-header">
+      <div class="chapter-num coral">Section 03</div>
+      <div class="chapter-title">提案アプローチ：フェーズ概要</div>
+      <div class="chapter-lead">
+        リスクを最小化し、確実な成果を生み出すために、プロジェクトを<span class="hl">2つのフェーズ</span>に分けて進行します。今回ご契約いただく範囲はPhase 1（最初の3ヶ月）です。
+      </div>
+    </div>
+
+    <div class="step-overview">
+      <div class="step-node">
+        <div class="step-node-circle coral" style="color:white;">🌱</div>
+        <div class="step-node-label">Phase 1</div>
+        <div class="step-node-title">Month 1〜3</div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-node">
+        <div class="step-node-circle mint" style="color:white;">🚀</div>
+        <div class="step-node-label">Phase 2</div>
+        <div class="step-node-title">Month 4〜12</div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step-node">
+        <div class="step-node-circle gold" style="color:white;">🏆</div>
+        <div class="step-node-label">Goal</div>
+        <div class="step-node-title">日本市場定着</div>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid-2" style="margin-top: 24px;">
+      <div class="card coral-accent">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+          <span class="phase-badge coral">Phase 1</span>
+          <span style="font-size:13px; color:var(--gray-mid);">Month 1〜3（今回ご契約の範囲）</span>
+        </div>
+        <div class="card-title" style="font-size:18px;">市場適合性の検証・ポジション設計・日本市場の理解</div>
+        <div class="card-body" style="margin-top:12px;">
+          相互理解プログラム（質問リスト＋深掘りMTG）と日本市場の教育セッションを組み合わせ、「FACINEが日本で勝てる場所」を特定します。3ヶ月の終わりには、実行フェーズに向けた仮説戦略書とロードマップを納品します。
+        </div>
+      </div>
+      <div class="card mint-accent">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+          <span class="phase-badge mint">Phase 2</span>
+          <span style="font-size:13px; color:var(--gray-mid);">Month 4〜12（追加発注・参考）</span>
+        </div>
+        <div class="card-title" style="font-size:18px;">実行フェーズ：最適なパートナー開拓・KOL施策・チャネル展開</div>
+        <div class="card-body" style="margin-top:12px;">
+          Phase 1で策定した戦略に基づき、KOLのアサイン・販売代理店の開拓・テスト販売・スケールアップを実施します。本フェーズはPhase 1完了後に、必要な施策に応じて追加発注としてご相談させていただきます。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
+<!-- ===== SECTION 4 ===== -->
+<div class="section-bg-white" id="sec4">
+  <div class="section-wrapper">
+    <div class="chapter-header">
+      <div class="chapter-num mint">Section 04</div>
+      <div class="chapter-title">Phase 1：初期3ヶ月（12週）詳細スケジュール</div>
+      <div class="chapter-lead mint-border">
+        最初の3ヶ月間は、単なる調査期間ではありません。<span class="hl-mint">「質問リスト」をベースにした対話</span>と、日本市場の構造を理解していただくための<span class="hl-mint">「教育セッション」</span>を組み合わせながら、共に勝つための土台を構築します。
+      </div>
+    </div>
+
+    <!-- 全体構成サマリー -->
+    <div class="chapter-header" style="margin-bottom: 16px;">
+      <div class="chapter-num mint" style="font-size: 10px;">全体構成</div>
+      <div class="chapter-title" style="font-size: 20px;">12週間のスケジュール構成</div>
+    </div>
+
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>フェーズ</th>
+          <th>内容</th>
+          <th>期間</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="phase-badge coral">事前提出</span></td>
+          <td class="phase-col">Section 0（商品情報シート・質問リスト）の送付</td>
+          <td><strong>Day 0</strong>（キックオフ時）</td>
+        </tr>
+        <tr>
+          <td><span class="phase-badge mint">Week 1〜7</span></td>
+          <td class="phase-col">ヒアリング・教育セッション（1.5週間隔で7サイクル）</td>
+          <td>10.5週（約2.5ヶ月）</td>
+        </tr>
+        <tr>
+          <td><span class="phase-badge gold">Week 8</span></td>
+          <td class="phase-col">RFからの最終戦略提案・ディスカッション・合意形成</td>
+          <td>1.5週（約10日）</td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>合計</strong></td>
+          <td></td>
+          <td><strong>12週（3ヶ月）</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Day 0 -->
+    <div style="margin-top: 48px; margin-bottom: 16px;">
+      <div class="chapter-num coral" style="font-size: 10px;">スタート</div>
+      <div class="chapter-title" style="font-size: 20px;">Day 0：キックオフ＆事前提出</div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header coral-bg">
+        <div class="cycle-num">0</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Day 0 — Kickoff</div>
+          <div class="cycle-title">キックオフミーティング＆Section 0（商品情報シート）送付</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag">双方・オンライン 60分</span>
+        <p>プロジェクト全体の進め方・コミュニケーションルール・スケジュールを確認します。同時に、RF側からFACINE様に「Section 0（商品情報シート）」と「質問リスト（全4カテゴリー・20問）」を事前送付します。この資料をもとに、Week 1〜7のヒアリングサイクルが始まります。</p>
+      </div>
+    </div>
+
+    <!-- Week 1〜7 -->
+    <div style="margin-top: 48px; margin-bottom: 16px;">
+      <div class="chapter-num mint" style="font-size: 10px;">Week 1〜7（10.5週）</div>
+      <div class="chapter-title" style="font-size: 20px;">ヒアリング＆教育セッション：7サイクル</div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header mint-bg">
+        <div class="cycle-num">1</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Week 1〜1.5 — Cycle 1</div>
+          <div class="cycle-title">商品・成分・台湾での顧客像に関するヒアリング回答</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag mint">FACINE様 回答期間（1.5週間）</span>
+        <p>質問リスト「カテゴリーA：商品・処方・成分」（主力商品・成分の根拠・台湾発の独自成分・敏感肌対応・テクスチャー設計・薬機法対応状況）への回答をご準備いただきます。</p>
+      </div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header mint-bg">
+        <div class="cycle-num">2</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Week 1.5〜3 — Cycle 2</div>
+          <div class="cycle-title">第1回 深掘りミーティング：商品・成分・顧客像</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag mint">双方・オンライン 90分</span>
+        <p>Cycle 1の回答内容をもとに、商品の処方哲学・成分の科学的根拠・台湾でのKOL施策の実績（起用規模・コンテンツ・成果）を中心に深掘りします。回答のうち不明点や深掘りポイントをその場で議論し、ブランドの強みを言語化していきます。</p>
+      </div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header mint-bg">
+        <div class="cycle-num">3</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Week 3〜4.5 — Cycle 3</div>
+          <div class="cycle-title">第2回 深掘りミーティング：ブランドアイデンティティ・日本参入意向</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag mint">双方・オンライン 90分</span>
+        <p>質問リスト「カテゴリーC：ブランドアイデンティティ」「カテゴリーD：日本市場参入意向」への回答をもとに、ブランドの世界観・日本参入の最終ゴール・希望チャネル・価格帯・現時点の懸念点を中心にすり合わせます。</p>
+      </div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header charcoal-bg">
+        <div class="cycle-num">4</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Week 4.5〜6 — Cycle 4</div>
+          <div class="cycle-title">教育セッション①：日本スキンケア市場の構造と消費者心理</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag">RF主導・オンライン 90分</span>
+        <p>RFが作成した教育資料（HTML）を事前送付した上で、セッションを実施します。チャネル別の特性（ドラコス・デパコス・EC・サロン専売）、カテゴリー別の価格感度、「なぜ高価格でも売れるのか」の法則を解説。疑問点はセッションでリアルタイムに解消します。</p>
+      </div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header charcoal-bg">
+        <div class="cycle-num">5</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Week 6〜7.5 — Cycle 5</div>
+          <div class="cycle-title">教育セッション②：韓国コスメの台頭と競合環境の全体像</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag">RF主導・オンライン 90分</span>
+        <p>韓国コスメが日本で成功した理由と弱点、台湾ブランドが入り込める可能性のある領域を解説します。セッション後、FACINE様に「自社商品と日本市場の重なり」について考える時間を設け、次のサイクルへの準備とします。</p>
+      </div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header mint-bg">
+        <div class="cycle-num">6</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Week 7.5〜9 — Cycle 6</div>
+          <div class="cycle-title">RF内部：競合マッピング作業</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag mint">RF（Iwai主導）</span>
+        <p>日本の主要プレイヤー（デパコス・ドラコス・韓国コスメ・ドクターズコスメ）とFACINEを、成分・価格帯・チャネル・ターゲット層の軸で徹底比較します。ポジショニングマップを作成し、FACINEが優位に戦える空白地帯（ホワイトスペース）を複数候補として特定します。</p>
+      </div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header mint-bg">
+        <div class="cycle-num">7</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Week 9〜10.5 — Cycle 7</div>
+          <div class="cycle-title">ホワイトスペース発見ミーティング</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag mint">双方・オンライン 90分</span>
+        <p>競合マッピングの結果を共有し、「FACINEが最も優位に戦えるポジション候補」を複数提示します。FACINE様の意見・感覚とすり合わせながら、Week 8の最終戦略提案に向けた論点を整理します。</p>
+      </div>
+    </div>
+
+    <!-- Week 8 -->
+    <div style="margin-top: 48px; margin-bottom: 16px;">
+      <div class="chapter-num gold" style="font-size: 10px;">Week 8（1.5週）</div>
+      <div class="chapter-title" style="font-size: 20px;">最終戦略提案・合意形成</div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header gold-bg">
+        <div class="cycle-num" style="color:white;">8a</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Week 8 前半 — Strategy Design</div>
+          <div class="cycle-title">RF内部：最終戦略の設計</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag gold">RF（Iwai・Yonezawa）</span>
+        <p>Week 1〜7で得た相互理解と競合分析をもとに、ポジショニングステートメントの草案・ターゲット顧客ペルソナの確定・優先チャネルの選定・訴求軸（何を・どう伝えるか）を設計します。Phase 2に向けたアクションプランの骨子も同時に作成します。</p>
+      </div>
+    </div>
+
+    <div class="cycle-block">
+      <div class="cycle-header gold-bg">
+        <div class="cycle-num" style="color:white;">8b</div>
+        <div class="cycle-meta">
+          <div class="cycle-week">Week 8 後半 — Final Presentation</div>
+          <div class="cycle-title">最終戦略提案ミーティング＆合意形成</div>
+        </div>
+      </div>
+      <div class="cycle-body">
+        <span class="cycle-tag gold">双方・オンライン 120分</span>
+        <p>ポジショニング案・ターゲット顧客・訴求軸の提示とディスカッションを行います。フィードバックをその場で反映し、最終戦略として合意します。Phase 2（実行フェーズ）に向けたマーケティング・ロードマップを確認し、次のステップへの初期合意を形成します。</p>
+      </div>
+    </div>
+
+    <!-- 成果物 -->
+    <div style="margin-top: 48px; margin-bottom: 16px;">
+      <div class="chapter-num gold" style="font-size: 10px;">Phase 1 最終アウトプット</div>
+      <div class="chapter-title" style="font-size: 20px;">3ヶ月終了時の成果物</div>
+    </div>
+
+    <div class="deliverable-list">
+      <div class="deliverable-item">
+        <div class="deliverable-num">1</div>
+        <div class="deliverable-text">
+          日本市場向けブランド・ポジショニング・ステートメント
+          <div class="sub">FACINEが日本で「何者」として戦うかの定義</div>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-num">2</div>
+        <div class="deliverable-text">
+          競合マッピングとターゲット顧客プロファイル
+          <div class="sub">ポジショニングマップ・ペルソナ詳細</div>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-num">3</div>
+        <div class="deliverable-text">
+          日本市場参入 仮説戦略書
+          <div class="sub">訴求軸・チャネル・KOL方向性の整理</div>
+        </div>
+      </div>
+      <div class="deliverable-item">
+        <div class="deliverable-num">4</div>
+        <div class="deliverable-text">
+          Phase 2 マーケティング・ロードマップ
+          <div class="sub">6ヶ月〜1年の実行計画の骨子</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-box gold-theme">
+      <div class="label">Phase 1 のゴール</div>
+      <div class="key-statement">3ヶ月の終わりには、「FACINEが日本で何者として戦うか」が明確になり、次の実行フェーズに自信を持って踏み出せる状態を作ります</div>
+      <div class="text">
+        Week 1〜7の対話と教育を通じて、RF側がFACINEを深く理解するだけでなく、<strong>FACINE様自身が日本市場の構造と消費者心理を正しく理解した状態</strong>になることも、このフェーズの重要な目的です。共通の認識を持ったパートナーとして、Phase 2に臨みます。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 5 ===== -->
+<div class="section-bg-mint" id="sec5">
+  <div class="section-wrapper">
+    <div class="chapter-header">
+      <div class="chapter-num mint">Section 05</div>
+      <div class="chapter-title">Phase 2：中長期ロードマップ（参考）</div>
+      <div class="chapter-lead mint-border">
+        Phase 1で策定した戦略に基づき、実際の市場浸透を図る実行フェーズです。<span class="hl-mint">本フェーズはPhase 1完了後に、必要な施策に応じて追加発注としてご相談</span>させていただきます。
+      </div>
+    </div>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-card">
+        <div class="roadmap-header coral-bg">
+          <div class="roadmap-period">Month 4〜5</div>
+          <div class="roadmap-phase-name">シード（種まき）期</div>
+        </div>
+        <div class="roadmap-body">
+          <p style="margin-bottom:12px; font-weight:700; font-size:14px;">コアな美容層への「質の高い口コミ」の醸成</p>
+          <p>戦略ポジションに基づいたマイクロ/ミドルKOLの選定・ギフティングを実施。日本のコアな美容層（成分オタク・特定コミュニティ）への意図的なUGC（ユーザー生成コンテンツ）醸成を行います。</p>
+          <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:6px;">
+            <span style="background:var(--coral-light); color:var(--coral-dark); font-size:11px; font-weight:700; padding:3px 10px; border-radius:10px;">KOL選定・ギフティング</span>
+            <span style="background:var(--coral-light); color:var(--coral-dark); font-size:11px; font-weight:700; padding:3px 10px; border-radius:10px;">UGC醸成</span>
+            <span style="background:var(--coral-light); color:var(--coral-dark); font-size:11px; font-weight:700; padding:3px 10px; border-radius:10px;">コミュニティ浸透</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-card">
+        <div class="roadmap-header mint-bg">
+          <div class="roadmap-period">Month 6〜8</div>
+          <div class="roadmap-phase-name">チャネル開拓期</div>
+        </div>
+        <div class="roadmap-body">
+          <p style="margin-bottom:12px; font-weight:700; font-size:14px;">口コミ資産を武器にした販売パートナー開拓</p>
+          <p>蓄積された口コミ資産を武器にした販売代理店・バイヤーへの営業（BtoBピッチ）を実施。テスト販売（EC・ポップアップ）を通じた効果検証と、@cosmeでの信頼構築を並行して進めます。</p>
+          <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:6px;">
+            <span style="background:var(--mint-light); color:var(--mint-dark); font-size:11px; font-weight:700; padding:3px 10px; border-radius:10px;">代理店ピッチ</span>
+            <span style="background:var(--mint-light); color:var(--mint-dark); font-size:11px; font-weight:700; padding:3px 10px; border-radius:10px;">EC・ポップアップ</span>
+            <span style="background:var(--mint-light); color:var(--mint-dark); font-size:11px; font-weight:700; padding:3px 10px; border-radius:10px;">@cosme構築</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-card">
+        <div class="roadmap-header gold-bg">
+          <div class="roadmap-period">Month 9〜12</div>
+          <div class="roadmap-phase-name">スケール期</div>
+        </div>
+        <div class="roadmap-body">
+          <p style="margin-bottom:12px; font-weight:700; font-size:14px;">実績をベースにしたマス展開</p>
+          <p>実績をベースにしたトップKOL・マスメディアへの展開を実施。オフライン店舗（バラエティショップ・ドラッグストア等）への本格導入を検討し、ブランドの認知を日本全体に広げます。</p>
+          <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:6px;">
+            <span style="background:var(--gold-light); color:#8a6a00; font-size:11px; font-weight:700; padding:3px 10px; border-radius:10px;">トップKOL展開</span>
+            <span style="background:var(--gold-light); color:#8a6a00; font-size:11px; font-weight:700; padding:3px 10px; border-radius:10px;">PR・メディア</span>
+            <span style="background:var(--gold-light); color:#8a6a00; font-size:11px; font-weight:700; padding:3px 10px; border-radius:10px;">店舗導入</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-box mint-theme">
+      <div class="label">Phase 2 におけるRFの役割</div>
+      <div class="key-statement">Phase 2でもRFは「FACINE様の日本ブランドマネージャー」として、すべての外注先を選定・統括します</div>
+      <div class="text">
+        KOLアサイン費用・広告費・クリエイティブ制作費・外注先への業務委託費等は、Phase 2の費用として別途発生します。Phase 2の費用は、Phase 1の3ヶ月目に策定するロードマップに基づき、<strong>必要な施策を協議の上、追加発注として柔軟にご相談</strong>させていただきます。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 6 ===== -->
+<div class="section-bg-white" id="sec6">
+  <div class="section-wrapper">
+    <div class="chapter-header">
+      <div class="chapter-num gold">Section 06</div>
+      <div class="chapter-title">プロジェクト体制と費用</div>
+      <div class="chapter-lead gold-border">
+        FACINE様の日本進出を成功させるために、<span class="hl">専任の3名体制</span>でプロジェクトを推進します。
+      </div>
+    </div>
+
+    <!-- チーム -->
+    <div class="chapter-header" style="margin-bottom: 16px;">
+      <div class="chapter-num gold" style="font-size: 10px;">日本側チーム体制</div>
+      <div class="chapter-title" style="font-size: 20px;">プロジェクトメンバー</div>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar coral">👑</div>
+        <div class="team-role">プロジェクト統括・全体責任者</div>
+        <div class="team-name">Yonezawa</div>
+        <div class="team-mission">プロジェクト全体の進行管理・クオリティコントロール・最終的な戦略の意思決定を担います。Phase 2以降のステークホルダー開拓・統括もリードします。</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar mint">📊</div>
+        <div class="team-role mint">マーケティング戦略・実務リード</div>
+        <div class="team-name">Iwai</div>
+        <div class="team-mission">日本市場の分析・競合リサーチ・ターゲットインサイトの抽出・ポジション設計・教育資料化のメイン担当。全セッションのファシリテーターを務めます。</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar gold">🌐</div>
+        <div class="team-role gold">ブリッジコミュニケーター・通訳</div>
+        <div class="team-name">Ai</div>
+        <div class="team-mission">台湾（FACINE）側と日本チームの間に立ち、全ミーティングでの通訳・折衝を担当。言語だけでなく文化・ビジネス慣習のニュアンスのズレを防ぐコミュニケーション設計を行います。</div>
+      </div>
+    </div>
+
+    <!-- 費用 -->
+    <div class="chapter-header" style="margin-top: 56px; margin-bottom: 16px;">
+      <div class="chapter-num gold" style="font-size: 10px;">Phase 1 費用</div>
+      <div class="chapter-title" style="font-size: 20px;">3ヶ月パッケージ料金</div>
+    </div>
+
+    <div class="price-box">
+      <div class="price-label">Phase 1 — 3ヶ月パッケージ</div>
+      <div class="price-amount">¥1,000,000 <span>（税別）</span></div>
+      <div class="price-note">4ヶ月目以降（Phase 2）は追加発注として別途ご相談</div>
+      <div class="price-includes">
+        <div class="price-item">
+          <div class="price-item-icon">📋</div>
+          <div>相互理解プログラムの運営（質問リスト設計・送付・回答整理・全MTGファシリテーション・通訳）</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-icon">📚</div>
+          <div>日本市場 教育コンテンツ提供（市場構造・消費者心理・競合環境の解説資料作成・レクチャー実施 計2回）</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-icon">🗺️</div>
+          <div>競合分析・ポジショニング設計（競合マッピング・ホワイトスペース特定・ターゲット顧客プロファイル作成）</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-icon">📄</div>
+          <div>仮説戦略書・ロードマップ作成（Phase 1の最終成果物として納品）</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-icon">🎙️</div>
+          <div>定例ミーティング 全7回（キックオフ1・深掘り2・教育2・ホワイトスペース1・最終戦略提案1）</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-icon">💬</div>
+          <div>プロジェクト期間中のチャット・メールサポート（平日対応）</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 特記事項 -->
+    <div style="background: var(--cream); border-radius: 16px; padding: 28px 32px; border: 1px solid var(--border); margin-top: 24px;">
+      <div style="font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--gray-mid); text-transform: uppercase; margin-bottom: 16px;">特記事項</div>
+      <div style="font-size: 13px; color: var(--gray-dark); line-height: 2;">
+        <p>・Phase 2以降のKOLアサイン費用・広告費・クリエイティブ制作費・外注先への業務委託費等は、本パッケージには含まれておりません。</p>
+        <p>・Phase 2の費用は、Phase 1の3ヶ月目に策定するロードマップに基づき、必要な施策を協議の上、追加発注として柔軟にご相談させていただきます。</p>
+        <p>・ミーティングはすべてオンライン（Zoom等）での実施を想定しています。対面での実施をご希望の場合は別途ご相談ください。</p>
+        <p>・本提案書の内容は、キックオフミーティングでのすり合わせを経て、最終的な契約内容として確定いたします。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CLOSING ===== -->
+<div class="closing">
+  <div class="closing-label">Closing Message</div>
+  <div class="closing-title">
+    台湾で築き上げた<em>ブランド資産</em>と<br>
+    KOLマーケティングの知見は、<br>
+    日本市場でも必ず輝きます。
+  </div>
+  <div class="closing-divider"></div>
+  <div class="closing-body">
+    私たちReiwa Factoryは、FACINEのポテンシャルを最大限に引き出すための「羅針盤」となり、共に日本市場での成功を目指すパートナーとして全力で伴走いたします。まずはこの3ヶ月間、一緒に「勝てる場所」を見つけましょう。
+  </div>
+  <div class="closing-sig">Reiwa Factory — Japan Market Entry Support Team</div>
+</div>
+
+</body>
+</html>
